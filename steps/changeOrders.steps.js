@@ -52,3 +52,7 @@ When('user enters subject', async () => {
 When('user clicks the Create Change Order button', async () => {
   await changeOrdersPage.clickCreateButton();
 });
+
+When('user waits for grid to load and clicks the first record', async () => {
+  await changeOrdersPage.waitAndClickFirstRecord();
+});

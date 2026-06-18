@@ -5,65 +5,28 @@ class LoginPage {
 
   async goto() {
     await this.page.goto('https://cfdev.contractorforeman.net/');
-    await this.page.waitForLoadState('domcontentloaded');
-    await this.page.waitForTimeout(3000);
+    await this.page.waitForSelector('input[name="username"]', { state: 'visible', timeout: 30000 });
   }
 
   async fillCredentials(username, password) {
-    // Try multiple selectors for username
-    const usernameSelectors = [
-      'input[name="username"]',
-      'input[placeholder="Enter Your Username"]',
-      'input[type="text"]',
-      '.auth-input-input'
-    ];
+    const usernameField = this.page.locator('input[name="username"]').first();
+    await usernameField.click({ force: true });
+    await this.page.waitForTimeout(300);
+    await usernameField.fill('');
+    await usernameField.type(username, { delay: 150 });
 
-    let usernameField = null;
-    for (const selector of usernameSelectors) {
-      const el = this.page.locator(selector).first();
-      const count = await el.count();
-      if (count > 0) {
-        usernameField = el;
-        break;
-      }
-    }
+    await this.page.waitForTimeout(500);
 
-    if (usernameField) {
-      await usernameField.waitFor({ state: 'visible' });
-      await usernameField.click({ force: true });
-      await this.page.waitForTimeout(500);
-      await usernameField.type(username, { delay: 100 });
-    }
-
-    await this.page.waitForTimeout(1000);
-
-    // Try multiple selectors for password
-    const passwordSelectors = [
-      'input[name="password"]',
-      'input[placeholder="Enter Your Password"]',
-      'input[type="password"]'
-    ];
-
-    let passwordField = null;
-    for (const selector of passwordSelectors) {
-      const el = this.page.locator(selector).first();
-      const count = await el.count();
-      if (count > 0) {
-        passwordField = el;
-        break;
-      }
-    }
-
-    if (passwordField) {
-      await passwordField.waitFor({ state: 'visible' });
-      await passwordField.click({ force: true });
-      await this.page.waitForTimeout(500);
-      await passwordField.type(password, { delay: 100 });
-    }
+    const passwordField = this.page.locator('input[name="password"]').first();
+    await passwordField.waitFor({ state: 'visible' });
+    await passwordField.click({ force: true });
+    await this.page.waitForTimeout(300);
+    await passwordField.fill('');
+    await passwordField.type(password, { delay: 150 });
   }
 
   async clickLogin() {
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(500);
 
     const loginSelectors = [
       'button[type="submit"]',
@@ -81,7 +44,9 @@ class LoginPage {
       }
     }
 
-    await this.page.waitForLoadState('networkidle');
+    // Wait enough time for login redirect to complete
+    await this.page.waitForTimeout(8000);
+    await this.page.waitForLoadState('domcontentloaded');
   }
 }
 

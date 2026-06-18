@@ -10,3 +10,6 @@ Feature: Manage Change Orders
     And user selects a project
     And user enters subject
     And user clicks the Create Change Order button
+
+  Scenario: Click on first record in the grid
+    When user waits for grid to load and clicks the first record

@@ -16,9 +16,20 @@ class ChangeOrdersPage {
   }
 
   async goto() {
-    await this.page.goto('https://app-cfdev.contractorforeman.net/manage-change-orders');
-    await this.page.waitForLoadState('networkidle');
-    await this.page.waitForTimeout(2000);
+    try {
+      await this.page.goto('https://app-cfdev.contractorforeman.net/manage-change-orders', {
+        waitUntil: 'domcontentloaded',
+        timeout: 30000
+      });
+    } catch (e) {
+      // ERR_ABORTED may happen due to redirect - wait and retry
+      await this.page.waitForTimeout(3000);
+      await this.page.goto('https://app-cfdev.contractorforeman.net/manage-change-orders', {
+        waitUntil: 'domcontentloaded',
+        timeout: 30000
+      });
+    }
+    await this.page.waitForTimeout(3000);
   }
 
   async clickAddButton() {
@@ -52,6 +63,26 @@ class ChangeOrdersPage {
   async clickCreateButton() {
     await this.createButton.waitFor({ state: 'visible' });
     await this.createButton.click({ force: true });
+    await this.page.waitForTimeout(2000);
+  }
+
+  async waitAndClickFirstRecord() {
+    // Wait for page to fully settle after login + navigation
+    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForTimeout(5000);
+
+    // Wait for ag-grid rows to appear
+    await this.page.waitForSelector('.ag-row', { state: 'visible', timeout: 30000 });
+    await this.page.waitForTimeout(2000);
+
+    // Scroll down
+    await this.page.evaluate(() => window.scrollBy(0, 300));
+    await this.page.waitForTimeout(1000);
+
+    // Click first row
+    const firstRow = this.page.locator('.ag-row[row-index="0"]').first();
+    await firstRow.scrollIntoViewIfNeeded();
+    await firstRow.click({ force: true });
     await this.page.waitForTimeout(2000);
   }
 }
