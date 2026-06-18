@@ -1,5 +1,12 @@
-Feature: Login
+Feature: Manage Change Orders
 
-  Scenario: User logs in with valid credentials
+  Background:
     Given user logs in with valid credentials
-    Then user navigates to manage change orders page
+    And user navigates to manage change orders page
+
+  Scenario: Verify manage change orders page is opened
+    When user clicks the add button
+
+  Scenario: Create a new change order
+    When user clicks the add button
+    And user clicks the Change Order option

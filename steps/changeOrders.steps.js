@@ -1,25 +1,42 @@
-const { Given, Then, setDefaultTimeout } = require('@cucumber/cucumber');
+const { Given, When, After, setDefaultTimeout } = require('@cucumber/cucumber');
 const { chromium } = require('@playwright/test');
 const { LoginPage } = require('../pages/LoginPage');
+const { ChangeOrdersPage } = require('../pages/ChangeOrdersPage');
 
 setDefaultTimeout(60 * 1000);
 
 let browser;
 let page;
-let loginPage;
+let changeOrdersPage;
+
+After(async () => {
+  if (browser) {
+    await browser.close();
+    browser = null;
+  }
+});
 
 Given('user logs in with valid credentials', async () => {
   browser = await chromium.launch({ headless: false, slowMo: 1000 });
   const context = await browser.newContext();
   page = await context.newPage();
-  loginPage = new LoginPage(page);
+
+  const loginPage = new LoginPage(page);
+  changeOrdersPage = new ChangeOrdersPage(page);
+
   await loginPage.goto();
   await loginPage.fillCredentials('dhruvit.vaghasiya', 'Dbv@12345678');
   await loginPage.clickLogin();
 });
 
-Then('user navigates to manage change orders page', async () => {
-  await page.goto('https://app-cfdev.contractorforeman.net/manage-change-orders');
-  await page.waitForLoadState('networkidle');
-  await browser.close();
+When('user navigates to manage change orders page', async () => {
+  await changeOrdersPage.goto();
+});
+
+When('user clicks the add button', async () => {
+  await changeOrdersPage.clickAddButton();
+});
+
+When('user clicks the Change Order option', async () => {
+  await changeOrdersPage.clickChangeOrderOption();
 });
