@@ -1,0 +1,7 @@
+{
+  "default": {
+    "paths": ["features/**/*.feature"],
+    "require": ["steps/**/*.steps.js"],
+    "format": ["progress"]
+  }
+}
