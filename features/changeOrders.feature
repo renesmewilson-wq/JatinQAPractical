@@ -6,7 +6,7 @@ Feature: Manage Change Orders
 
   Scenario: Verify manage change orders page is opened
     When user clicks the add button
-
-  Scenario: Create a new change order
-    When user clicks the add button
     And user clicks the Change Order option
+    And user selects a project
+    And user enters subject
+    And user clicks the Create Change Order button

@@ -1,10 +1,18 @@
 class ChangeOrdersPage {
   constructor(page) {
     this.page = page;
-    // Plus button - bg-primary-900 rounded-l
+    // Plus button
     this.addButton = page.locator('div.bg-primary-900.rounded-l').first();
-    // "Change Order" option in dropdown
+    // Change Order option in dropdown
     this.changeOrderOption = page.locator('a.ant-typography:has-text("Change Order")').first();
+    // Project select button
+    this.projectButton = page.locator('button[name="project_id"]').first();
+    // Project option "testing"
+    this.projectOption = page.locator('div.text-13:has-text("testing")').first();
+    // Subject input
+    this.subjectInput = page.locator('input[name="subject"]').first();
+    // Create Change Order button
+    this.createButton = page.locator('button:has-text("Create Change Order")').first();
   }
 
   async goto() {
@@ -22,7 +30,29 @@ class ChangeOrdersPage {
   async clickChangeOrderOption() {
     await this.changeOrderOption.waitFor({ state: 'visible' });
     await this.changeOrderOption.click({ force: true });
+    await this.page.waitForTimeout(1500);
+  }
+
+  async selectProject() {
+    await this.projectButton.waitFor({ state: 'visible' });
+    await this.projectButton.click({ force: true });
     await this.page.waitForTimeout(1000);
+    await this.projectOption.waitFor({ state: 'visible' });
+    await this.projectOption.click({ force: true });
+    await this.page.waitForTimeout(1000);
+  }
+
+  async enterSubject() {
+    await this.subjectInput.waitFor({ state: 'visible' });
+    await this.subjectInput.click({ force: true });
+    await this.subjectInput.type('Test Change Order Subject', { delay: 100 });
+    await this.page.waitForTimeout(500);
+  }
+
+  async clickCreateButton() {
+    await this.createButton.waitFor({ state: 'visible' });
+    await this.createButton.click({ force: true });
+    await this.page.waitForTimeout(2000);
   }
 }
 

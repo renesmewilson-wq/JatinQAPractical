@@ -40,3 +40,15 @@ When('user clicks the add button', async () => {
 When('user clicks the Change Order option', async () => {
   await changeOrdersPage.clickChangeOrderOption();
 });
+
+When('user selects a project', async () => {
+  await changeOrdersPage.selectProject();
+});
+
+When('user enters subject', async () => {
+  await changeOrdersPage.enterSubject();
+});
+
+When('user clicks the Create Change Order button', async () => {
+  await changeOrdersPage.clickCreateButton();
+});
