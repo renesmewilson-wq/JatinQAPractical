@@ -13,3 +13,7 @@ Feature: Manage Change Orders
 
   Scenario: Click on first record in the grid
     When user waits for grid to load and clicks the first record
+    And user clicks on Notes tab
+    And user clicks the add Note button
+    And user enters note title and description
+    And user clicks the Save button

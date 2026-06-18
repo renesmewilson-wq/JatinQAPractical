@@ -71,7 +71,7 @@ class ChangeOrdersPage {
     await this.page.waitForLoadState('networkidle');
     await this.page.waitForTimeout(5000);
 
-    // Wait for ag-grid rows to appear
+    // Wait for ag-grid rows to appear - wait up to 30 seconds
     await this.page.waitForSelector('.ag-row', { state: 'visible', timeout: 30000 });
     await this.page.waitForTimeout(2000);
 
@@ -83,6 +83,42 @@ class ChangeOrdersPage {
     const firstRow = this.page.locator('.ag-row[row-index="0"]').first();
     await firstRow.scrollIntoViewIfNeeded();
     await firstRow.click({ force: true });
+    await this.page.waitForTimeout(2000);
+  }
+
+  async clickNotesTab() {
+    const notesTab = this.page.locator('span.ant-typography:has-text("Notes")').first();
+    await notesTab.waitFor({ state: 'visible', timeout: 15000 });
+    await notesTab.click({ force: true });
+    await this.page.waitForTimeout(1500);
+  }
+
+  async clickAddNoteButton() {
+    const addNoteBtn = this.page.locator('button.note-btn').first();
+    await addNoteBtn.waitFor({ state: 'visible', timeout: 15000 });
+    await addNoteBtn.click({ force: true });
+    await this.page.waitForTimeout(1500);
+  }
+
+  async enterNoteTitleAndDescription() {
+    const titleInput = this.page.locator('input[name="title"]').first();
+    await titleInput.waitFor({ state: 'visible', timeout: 15000 });
+    await titleInput.click({ force: true });
+    await titleInput.type('Test Note Title', { delay: 100 });
+
+    await this.page.waitForTimeout(500);
+
+    const descInput = this.page.locator('textarea[name="description"]').first();
+    await descInput.waitFor({ state: 'visible', timeout: 15000 });
+    await descInput.click({ force: true });
+    await descInput.type('Test Note Description', { delay: 100 });
+    await this.page.waitForTimeout(500);
+  }
+
+  async clickSaveButton() {
+    const saveBtn = this.page.locator('button:has-text("Save")').first();
+    await saveBtn.waitFor({ state: 'visible', timeout: 15000 });
+    await saveBtn.click({ force: true });
     await this.page.waitForTimeout(2000);
   }
 }

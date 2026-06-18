@@ -56,3 +56,19 @@ When('user clicks the Create Change Order button', async () => {
 When('user waits for grid to load and clicks the first record', async () => {
   await changeOrdersPage.waitAndClickFirstRecord();
 });
+
+When('user clicks on Notes tab', async () => {
+  await changeOrdersPage.clickNotesTab();
+});
+
+When('user clicks the add Note button', async () => {
+  await changeOrdersPage.clickAddNoteButton();
+});
+
+When('user enters note title and description', async () => {
+  await changeOrdersPage.enterNoteTitleAndDescription();
+});
+
+When('user clicks the Save button', async () => {
+  await changeOrdersPage.clickSaveButton();
+});
